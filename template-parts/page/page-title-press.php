@@ -1,25 +1,23 @@
 <?php
 $press_page_id = '64';
+$image         = get_field( 'title_image', $press_page_id );
+$size          = 'full';
 ?>
 <div class="col-span-12">
   <?php
-  $value = get_field( "title_image", $press_page_id );
-  if ( $value ) : ?>
-    <h1 class="sr-only"><?php the_archive_title();?></h1>
-    <?php
-    $image = get_field('title_image', $press_page_id);
-    $size = 'full'; // (thumbnail, medium, large, full or custom size)
-
-    if ( $image ) : ?>
-      <?php /* Decorative: the visually hidden <h1> above carries the title text. */ echo wp_get_attachment_image( $image, $size, false, array( 'alt' => '', 'aria-hidden' => 'true' ) ); ?>
-    <?php endif;?>
-  <?php else : ?>
-    <h1><?php the_archive_title();?></h1>
-  <?php endif;
+  gob_the_heading_title_image(
+    $image,
+    get_the_archive_title(),
+    array(
+      'level' => 'h1',
+      'size'  => $size,
+    )
+  );
   ?>
   <div class="page-content">
     <?php
-    while ( have_posts() ) : the_post();
+    while ( have_posts() ) :
+      the_post();
       the_content();
     endwhile;
     ?>

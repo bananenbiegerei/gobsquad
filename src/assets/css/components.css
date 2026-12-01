@@ -45,14 +45,30 @@ table:not(.variations) td {
   @apply py-2 px-2.5 border-b border-light-gray;
 }
 
-/* Accordion (FAQ) — Alpine-driven. Visual chrome lives as utilities on the
-   template; these rules cover the +/- glyph and the colour-scheme hooks. */
+/* Accordion (FAQ) — Alpine-driven. Borders are controlled here (not via
+   utility border-b-0 on the markup) so the last-item bottom edge can win. */
 .accordion-title::before {
   @apply content-['+'] absolute top-1/2 right-4 -mt-2 text-base leading-none;
 }
 .accordion-title.is-active::before,
 .accordion-title[aria-expanded="true"]::before {
   @apply content-['–'];
+}
+.accordion .accordion-title,
+.accordion .accordion-content {
+  border-style: solid;
+  border-width: 2px;
+  border-bottom-width: 0;
+}
+/* Close the stack: only the last item gets a bottom border. */
+.accordion > .accordion-item:last-child > .accordion-heading > .accordion-title {
+  border-bottom-width: 2px;
+}
+.accordion > .accordion-item:last-child > .accordion-heading > .accordion-title[aria-expanded="true"] {
+  border-bottom-width: 0;
+}
+.accordion > .accordion-item:last-child > .accordion-content {
+  border-bottom-width: 2px;
 }
 
 /* Press kit disclosure toggle */

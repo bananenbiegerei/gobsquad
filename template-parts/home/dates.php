@@ -1,15 +1,25 @@
 <?php
-$dates_title_image = get_field('title_image', 56);
+$dates_page_id         = 56;
+$dates_title           = get_the_title( $dates_page_id );
+$dates_title_image     = get_field( 'title_image', $dates_page_id );
 $dates_title_image_size = 'full';
-$dates_meta_image = get_field('meta_image', 56);
-$dates_meta_image_size = 'full';
+$dates_meta_image      = get_field( 'meta_image', $dates_page_id );
 ?>
-<section class="dates green relative pb-28 md:pb-40">
+<section class="dates green relative pb-28 md:pb-40" aria-labelledby="home-dates-heading">
   <div class="container">
     <div class="text-center mb-8 md:mb-16">
-      <a href="<?php echo esc_url( get_permalink( 56 ) ); ?>">
-        <?php gob_the_title_image( $dates_title_image, $dates_title_image_size, get_the_title( 56 ) ); ?>
-      </a>
+      <?php
+      gob_the_heading_title_image(
+        $dates_title_image,
+        $dates_title,
+        array(
+          'level'    => 'h2',
+          'size'     => $dates_title_image_size,
+          'id'       => 'home-dates-heading',
+          'link_url' => get_permalink( $dates_page_id ),
+        )
+      );
+      ?>
     </div>
 
     <div class="swiper swiper-dates green-color" role="region" aria-label="<?php esc_attr_e( 'Upcoming dates', 'gobsquad' ); ?>">
@@ -48,7 +58,7 @@ $dates_meta_image_size = 'full';
     </div>
 
     <div class="text-center">
-      <a class="button" href="<?php echo esc_url( get_permalink( 56 ) ); ?>"><?php esc_html_e( 'View all dates', 'gobsquad' ); ?></a>
+      <a class="button" href="<?php echo esc_url( get_permalink( $dates_page_id ) ); ?>"><?php esc_html_e( 'View all dates', 'gobsquad' ); ?></a>
     </div>
   </div>
   <?php if ( ! empty( $dates_meta_image['url'] ) ) : ?>

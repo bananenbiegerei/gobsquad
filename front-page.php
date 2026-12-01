@@ -16,6 +16,10 @@
 	<?php get_template_part( 'template-parts/home/blockquote' ); ?>
 </section>
 
+<section class="py-8 md:py-16 md:pt-32">
+	<?php get_template_part( 'template-parts/home/dates' ); ?>
+</section>
+
 <div class="pt-8 md:pt-16 relative purple-color">
 	<?php get_template_part( 'template-parts/home/projects' ); ?>
 </div>

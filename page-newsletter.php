@@ -2,21 +2,15 @@
 <div class="container">
 	<div class="grid grid-cols-12 gap-x-6 sm:gap-x-8">
 		<div class="col-span-12">
-		  <?php $post = get_queried_object(); ?>
 		  <?php
-		  $value = get_field( 'title_image', '2991' );
-		  if ( $value ) : ?>
-		    <h1 class="sr-only"><?php the_title(); ?></h1>
-		    <?php
-		    $image = get_field('title_image', '2991');
-		    $size = 'full'; // (thumbnail, medium, large, full or custom size)
-
-		    if ( $image ) : ?>
-		      <?php /* Decorative: the visually hidden <h1> above carries the title text. */ echo wp_get_attachment_image( $image, $size, false, array( 'alt' => '', 'aria-hidden' => 'true' ) ); ?>
-		    <?php endif;?>
-		  <?php else : ?>
-		    <h1><?php the_title(); ?></h1>
-		  <?php endif;
+		  gob_the_heading_title_image(
+		    get_field( 'title_image', '2991' ),
+		    get_the_title( 2991 ),
+		    array(
+		      'level' => 'h1',
+		      'size'  => 'full',
+		    )
+		  );
 		  ?>
 		</div>
 		<div class="col-span-12 sm:col-span-8">

@@ -1,12 +1,23 @@
 <?php
-$projects_title_image = get_field('title_image', 59);
-$projects_title_image_size = 'full';
+$news_page_id          = 59;
+$news_title            = get_the_title( $news_page_id );
+$news_title_image      = get_field( 'title_image', $news_page_id );
+$news_title_image_size = 'full';
 ?>
 <div class="col-span-12">
   <div class="text-center mb-8 md:mb-16">
-    <a href="<?php the_permalink(59); ?>">
-      <?php gob_the_title_image( $projects_title_image, $projects_title_image_size, get_the_title( 59 ) ); ?>
-    </a>
+    <?php
+    gob_the_heading_title_image(
+      $news_title_image,
+      $news_title,
+      array(
+        'level'    => 'h2',
+        'size'     => $news_title_image_size,
+        'id'       => 'home-news-heading',
+        'link_url' => get_permalink( $news_page_id ),
+      )
+    );
+    ?>
   </div>
 </div>
-<?php get_template_part('template-parts/partials/news-feeds'); ?>
+<?php get_template_part( 'template-parts/partials/news-feeds' ); ?>

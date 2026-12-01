@@ -7,13 +7,9 @@
  */
 
 /**
- * Output a "title image" (an image that stands in for a heading, e.g. the
- * hand-drawn "ABOUT US" / "DATES" lettering).
- *
- * These are images of text, so WCAG 1.1.1 requires the alt text to carry the
- * same words. Editors can still set a specific alt in the media library; when
- * that is empty we fall back to the given heading text instead of emitting an
- * empty alt (which would hide the heading from screen readers).
+ * Output a "title image" with a real alt (e.g. funding logos, badge lettering
+ * that is not also a page/section heading). Prefer gob_heading_title_image()
+ * when the image stands in for an h1/h2.
  *
  * @param int|string $attachment_id Attachment ID.
  * @param string     $size          Image size name.
@@ -41,6 +37,113 @@ function gob_title_image( $attachment_id, $size = 'full', $fallback_alt = '', $a
  */
 function gob_the_title_image( $attachment_id, $size = 'full', $fallback_alt = '', $attr = array() ) {
 	echo gob_title_image( $attachment_id, $size, $fallback_alt, $attr ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() escapes.
+}
+
+/**
+ * Title-image heading pattern: sr-only text heading + decorative lettering image.
+ *
+ * Use whenever an ACF title image replaces a visible h1/h2 so screen readers
+ * still get a real heading in the document outline (and the image is not
+ * announced twice via alt).
+ *
+ * @param int|string               $attachment_id Attachment ID (optional).
+ * @param string                   $heading_text  Accessible heading text.
+ * @param array<string, mixed>     $args {
+ *     Optional arguments.
+ *
+ *     @type string $level    Heading element: h1|h2|h3. Default h2.
+ *     @type string $size     Image size. Default full.
+ *     @type string $id       Optional id on the heading (aria-labelledby).
+ *     @type string $link_url Optional URL wrapping the decorative image only.
+ *     @type bool   $echo     Whether to echo. Default true.
+ * }
+ * @return string HTML when $echo is false; otherwise empty string.
+ */
+function gob_heading_title_image( $attachment_id, string $heading_text, array $args = array() ): string {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'level'    => 'h2',
+			'size'     => 'full',
+			'id'       => '',
+			'link_url' => '',
+			'echo'     => true,
+		)
+	);
+
+	$level = strtolower( (string) $args['level'] );
+	if ( ! in_array( $level, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ), true ) ) {
+		$level = 'h2';
+	}
+
+	$heading_text = wp_strip_all_tags( $heading_text );
+
+	if ( is_array( $attachment_id ) ) {
+		$attachment_id = $attachment_id['ID'] ?? $attachment_id['id'] ?? 0;
+	}
+	$attachment_id = (int) $attachment_id;
+	$has_image     = $attachment_id > 0 && wp_attachment_is_image( $attachment_id );
+
+	$id_attr = $args['id'] ? ' id="' . esc_attr( (string) $args['id'] ) . '"' : '';
+
+	ob_start();
+
+	if ( $has_image ) {
+		printf(
+			'<%1$s%2$s class="sr-only">%3$s</%1$s>',
+			esc_attr( $level ),
+			$id_attr, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built above with esc_attr.
+			esc_html( $heading_text )
+		);
+
+		$image_html = wp_get_attachment_image(
+			$attachment_id,
+			(string) $args['size'],
+			false,
+			array(
+				'alt'         => '',
+				'aria-hidden' => 'true',
+			)
+		);
+
+		if ( $args['link_url'] ) {
+			printf(
+				'<a href="%1$s" tabindex="-1" aria-hidden="true">%2$s</a>',
+				esc_url( (string) $args['link_url'] ),
+				$image_html // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image().
+			);
+		} else {
+			echo $image_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image().
+		}
+	} else {
+		printf(
+			'<%1$s%2$s>%3$s</%1$s>',
+			esc_attr( $level ),
+			$id_attr, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built above with esc_attr.
+			esc_html( $heading_text )
+		);
+	}
+
+	$html = (string) ob_get_clean();
+
+	if ( $args['echo'] ) {
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assembled with escapes above.
+		return '';
+	}
+
+	return $html;
+}
+
+/**
+ * Echo wrapper for gob_heading_title_image().
+ *
+ * @param int|string           $attachment_id Attachment ID.
+ * @param string               $heading_text  Accessible heading text.
+ * @param array<string, mixed> $args          Optional arguments.
+ */
+function gob_the_heading_title_image( $attachment_id, string $heading_text, array $args = array() ): void {
+	$args['echo'] = true;
+	gob_heading_title_image( $attachment_id, $heading_text, $args );
 }
 
 /**

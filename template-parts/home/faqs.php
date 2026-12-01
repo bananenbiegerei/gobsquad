@@ -1,16 +1,26 @@
 <?php
-$projects_title_image = get_field('title_image', 106);
-$projects_title_image_size = 'full';
-$projects_meta_image = get_field('meta_image', 106);
-$projects_meta_image_size = 'full';
-$projects_meta_image_url = ( is_array( $projects_meta_image ) && ! empty( $projects_meta_image['url'] ) ) ? $projects_meta_image['url'] : '';
+$faqs_page_id          = 106;
+$faqs_title            = get_the_title( $faqs_page_id );
+$faqs_title_image      = get_field( 'title_image', $faqs_page_id );
+$faqs_title_image_size = 'full';
+$faqs_meta_image       = get_field( 'meta_image', $faqs_page_id );
+$faqs_meta_image_url   = ( is_array( $faqs_meta_image ) && ! empty( $faqs_meta_image['url'] ) ) ? $faqs_meta_image['url'] : '';
 ?>
-<section class="projects purple-color"<?php if ( $projects_meta_image_url ) : ?> style="background-image: url('<?php echo esc_url( $projects_meta_image_url ); ?>')"<?php endif; ?>>
+<section class="projects purple-color"<?php if ( $faqs_meta_image_url ) : ?> style="background-image: url('<?php echo esc_url( $faqs_meta_image_url ); ?>')"<?php endif; ?> aria-labelledby="home-faqs-heading">
   <div class="container">
     <div class="text-center mb-8 md:mb-16">
-      <a href="<?php echo esc_url( get_permalink( 106 ) ); ?>">
-        <?php gob_the_title_image( $projects_title_image, $projects_title_image_size, get_the_title( 106 ) ); ?>
-      </a>
+      <?php
+      gob_the_heading_title_image(
+        $faqs_title_image,
+        $faqs_title,
+        array(
+          'level'    => 'h2',
+          'size'     => $faqs_title_image_size,
+          'id'       => 'home-faqs-heading',
+          'link_url' => get_permalink( $faqs_page_id ),
+        )
+      );
+      ?>
     </div>
     <?php
     $posts = get_field( 'faq_selection' );
@@ -26,8 +36,8 @@ $projects_meta_image_url = ( is_array( $projects_meta_image ) && ! empty( $proje
       wp_reset_postdata(); // IMPORTANT - reset the $post object so the rest of the page works correctly
     endif;
     ?>
-    <div class="text-center">
-      <a class="button" href="<?php echo esc_url( get_permalink( 106 ) ); ?>"><?php esc_html_e( 'More FAQs', 'gobsquad' ); ?></a>
+    <div class="text-center mt-4">
+      <a class="button" href="<?php echo esc_url( get_permalink( $faqs_page_id ) ); ?>"><?php esc_html_e( 'More FAQs', 'gobsquad' ); ?></a>
     </div>
   </div>
 </section>

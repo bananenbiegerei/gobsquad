@@ -1,27 +1,24 @@
 <?php
-$projects_page_id         = 201;
-$projects_title           = get_the_title( $projects_page_id );
-$projects_title_image     = get_field( 'title_image', $projects_page_id );
+$projects_page_id          = 201;
+$projects_title            = get_the_title( $projects_page_id );
+$projects_title_image      = get_field( 'title_image', $projects_page_id );
 $projects_title_image_size = 'full';
 ?>
 <section class="projects purple-color pb-28 md:pb-40 relative" aria-labelledby="home-projects-heading">
   <div class="container">
     <div class="text-center mb-8 md:mb-16">
-      <h2 id="home-projects-heading" class="sr-only"><?php echo esc_html( $projects_title ); ?></h2>
-      <a href="<?php echo esc_url( get_permalink( $projects_page_id ) ); ?>" tabindex="-1" aria-hidden="true">
-        <?php
-        /* Decorative lettering: the sr-only <h2> above carries the section title. */
-        echo wp_get_attachment_image(
-          (int) $projects_title_image,
-          $projects_title_image_size,
-          false,
-          array(
-            'alt'         => '',
-            'aria-hidden' => 'true',
-          )
-        );
-        ?>
-      </a>
+      <?php
+      gob_the_heading_title_image(
+        $projects_title_image,
+        $projects_title,
+        array(
+          'level'    => 'h2',
+          'size'     => $projects_title_image_size,
+          'id'       => 'home-projects-heading',
+          'link_url' => get_permalink( $projects_page_id ),
+        )
+      );
+      ?>
     </div>
 
     <div class="swiper swiper-current-projects" role="region" aria-label="<?php esc_attr_e( 'Current projects', 'gobsquad' ); ?>">
