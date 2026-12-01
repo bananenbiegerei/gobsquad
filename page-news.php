@@ -1,5 +1,5 @@
 <?php get_header();?>
-<div class="mx-auto max-w-320 px-3 sm:px-4">
+<div class="container">
 	<div class="grid grid-cols-12 gap-x-6 sm:gap-x-8">
 		<?php get_template_part('template-parts/page/page-title') ?>
 		<div class="col-span-12">

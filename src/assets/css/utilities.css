@@ -2,6 +2,14 @@
  * Custom utilities (registered with Tailwind so they support variants such
  * as `md:` and `hover:` and can be used with @apply).
  *
+ * Site content width: replaces repeated `mx-auto max-w-320 px-3 sm:px-4`.
+ * Overrides Tailwind’s default breakpointed `.container`.
+ */
+@utility container {
+  @apply mx-auto w-full max-w-320 px-3 sm:px-4;
+}
+
+/*
  * Heading roles: the responsive size of each heading level as a utility, so
  * any element can take on an h1…h6 size without being that element
  * (replaces the old `.font-size-h1` … `.font-size-h6` helpers).

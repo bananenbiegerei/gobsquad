@@ -8,8 +8,8 @@
   ?>
   <?php the_post_thumbnail( 'four-columns-four-three', array( 'alt' => '', 'aria-hidden' => 'true' ) ); ?>
   <div class="flex-[1_0_auto] py-4 px-0 [&_:last-child]:mb-0">
-    <h2 class="hyphens-auto">
+    <h3 class="hyphens-auto text-lg md:text-xl">
       <a href="<?php the_permalink(); ?>" class="after:absolute after:inset-0 after:z-[1] after:content-['']"><?php the_title(); ?></a>
-    </h2>
+    </h3>
   </div>
 </div>

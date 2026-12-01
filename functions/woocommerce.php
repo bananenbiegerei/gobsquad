@@ -32,7 +32,7 @@ add_action( 'woocommerce_after_main_content', 'gobsquad_woocommerce_wrapper_end'
  * Open the theme WooCommerce content wrapper.
  */
 function gobsquad_woocommerce_wrapper_start(): void {
-	echo '<section id="wc-container" class="mx-auto max-w-320 px-3 sm:px-4">';
+	echo '<section id="wc-container" class="container">';
 }
 
 /**
@@ -105,7 +105,8 @@ add_filter(
 );
 
 /**
- * Archive thumbnail size.
+ * Archive product cards: use WP medium (uncropped proportional) instead of
+ * the hard-cropped woocommerce_thumbnail square.
  *
  * @param string|int[] $size Image size.
  * @return string|int[]
@@ -113,7 +114,7 @@ add_filter(
 add_filter(
 	'single_product_archive_thumbnail_size',
 	static function ( $size ) {
-		return 'three-columns';
+		return 'medium';
 	}
 );
 

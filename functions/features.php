@@ -142,6 +142,43 @@ function my_theme_archive_title( $title ) {
 	return $title;
 }
 
+/**
+ * Keep the static front page pinned to the top of the Pages list in wp-admin.
+ *
+ * @param string    $orderby Orderby SQL clause.
+ * @param WP_Query  $query   Current query.
+ * @return string
+ */
+add_filter(
+	'posts_orderby',
+	static function ( string $orderby, WP_Query $query ): string {
+		if ( ! is_admin() || ! $query->is_main_query() ) {
+			return $orderby;
+		}
+
+		global $pagenow, $wpdb;
+
+		if ( 'edit.php' !== $pagenow || 'page' !== $query->get( 'post_type' ) ) {
+			return $orderby;
+		}
+
+		if ( 'page' !== get_option( 'show_on_front' ) ) {
+			return $orderby;
+		}
+
+		$front_id = (int) get_option( 'page_on_front' );
+		if ( $front_id <= 0 ) {
+			return $orderby;
+		}
+
+		$front_first = $wpdb->prepare( "FIELD( {$wpdb->posts}.ID, %d ) DESC", $front_id );
+
+		return $orderby ? "{$front_first}, {$orderby}" : $front_first;
+	},
+	10,
+	2
+);
+
 // Increase Upload size
 // @ini_set( 'upload_max_size' , '64M' );
 // @ini_set( 'post_max_size', '64M');

@@ -30,7 +30,7 @@ $related_dates = get_posts(array(
   'order'     			=> 'ASC',
 ));
 ?>
-<div class="mx-auto max-w-320 px-3 sm:px-4">
+<div class="container">
   <div class="grid grid-cols-12 gap-x-6 sm:gap-x-8">
     <div class="col-span-12">
       <?php get_template_part('template-parts/page/page-title-project'); ?>

@@ -3,6 +3,11 @@
   @apply absolute top-0 left-0;
 }
 
+/* Show full proportional images on cards (no forced crop box). */
+.products .product img {
+  @apply h-auto w-full max-w-full;
+}
+
 
 /* Accessible product cards: product permalink only on the title.
    Tab order: title link → add to basket → view basket (after AJAX add).
@@ -64,21 +69,91 @@ a.reset_variations[style*="visibility: hidden"] {
   @apply mr-[30px];
 }
 
-/* Checkout */
-table.shop_table td {
-  @apply align-top;
+/* Checkout — clear vertical axis; WC layout CSS is disabled by the theme. */
+.woocommerce-checkout #customer_details {
+  @apply mb-10;
 }
-ul.wc_payment_methods {
-  @apply list-none m-0 p-4 border-[3px] border-primary;
+.woocommerce-checkout .woocommerce-billing-fields > h3,
+.woocommerce-checkout .woocommerce-additional-fields > h3,
+.woocommerce-checkout #order_review_heading {
+  @apply mt-0 mb-6;
 }
-ul.wc_payment_methods label {
-  @apply m-0;
+
+/* Field stack: label above, control full width, even rhythm. */
+.woocommerce-checkout .woocommerce-billing-fields__field-wrapper,
+.woocommerce-checkout .woocommerce-shipping-fields__field-wrapper,
+.woocommerce-checkout .woocommerce-additional-fields__field-wrapper {
+  @apply flex flex-wrap gap-x-4;
 }
-ul.wc_payment_methods label[for="payment_method_paypal"] {
-  @apply mb-[15px];
+.woocommerce-checkout .form-row {
+  @apply relative mb-4 w-full clear-both;
 }
-ul.wc_payment_methods label[for="payment_method_paypal"] img {
-  @apply mr-[15px];
+.woocommerce-checkout .form-row label {
+  @apply mb-1 block font-bold;
+}
+.woocommerce-checkout .form-row .optional {
+  @apply font-normal text-dark-gray;
+}
+.woocommerce-checkout .form-row .input-text,
+.woocommerce-checkout .form-row select,
+.woocommerce-checkout .form-row textarea {
+  @apply box-border block w-full max-w-full;
+}
+.woocommerce-checkout .form-row textarea {
+  @apply min-h-32 resize-y;
+}
+.woocommerce-checkout .form-row .select2-container {
+  @apply !block !w-full;
+}
+.woocommerce-checkout .form-row .select2-container .select2-selection--single {
+  @apply box-border h-auto min-h-10 w-full rounded-none border-dark-gray;
+}
+.woocommerce-checkout .form-row-first,
+.woocommerce-checkout .form-row-last {
+  @apply w-full sm:w-[calc(50%-0.5rem)];
+}
+.woocommerce-checkout .form-row-wide,
+.woocommerce-checkout .form-row.notes {
+  @apply w-full;
+}
+
+/* Order summary — single clean table axis, totals right-aligned. */
+.woocommerce-checkout #order_review {
+  @apply max-w-3xl;
+}
+.woocommerce-checkout table.shop_table {
+  @apply mb-8 w-full border-collapse;
+}
+.woocommerce-checkout table.shop_table th,
+.woocommerce-checkout table.shop_table td {
+  @apply border-0 border-b border-light-gray px-0 py-3 align-top;
+}
+.woocommerce-checkout table.shop_table .product-total,
+.woocommerce-checkout table.shop_table tfoot td {
+  @apply text-right whitespace-nowrap;
+}
+.woocommerce-checkout table.shop_table tfoot th {
+  @apply font-bold;
+}
+
+/* Payment — light list, no heavy boxed chrome. */
+.woocommerce-checkout ul.wc_payment_methods {
+  @apply m-0 mb-6 list-none border-0 border-t border-b border-light-gray p-0;
+}
+.woocommerce-checkout ul.wc_payment_methods > li {
+  @apply m-0 border-0 border-b border-light-gray px-0 py-4 last:border-b-0;
+}
+.woocommerce-checkout ul.wc_payment_methods label {
+  @apply m-0 font-bold;
+}
+.woocommerce-checkout ul.wc_payment_methods label[for="payment_method_paypal"] img {
+  @apply ml-2 mr-0 inline-block align-middle;
+}
+.woocommerce-checkout .payment_box {
+  @apply mt-3 mb-0 bg-transparent p-0 text-sm text-dark-gray;
+}
+.woocommerce-checkout #place_order {
+  @apply mt-2;
 }
 
 /* Pagination */

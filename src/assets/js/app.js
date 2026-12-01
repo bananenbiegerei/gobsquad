@@ -242,7 +242,7 @@ function initAjaxAddToCartFocus() {
     return;
   }
 
-$(document.body).on('added_to_cart', (_event, _fragments, _cartHash, $button) => {
+  $(document.body).on('added_to_cart', (_event, _fragments, _cartHash, $button) => {
     const button = $button && $button[0];
     if (!button) {
       return;
@@ -258,4 +258,49 @@ $(document.body).on('added_to_cart', (_event, _fragments, _cartHash, $button) =>
   });
 }
 
+/**
+ * After classic (non-AJAX) add-to-cart, WooCommerce focuses the whole
+ * `.woocommerce-message[role="alert"]` notice. Prefer the "View basket"
+ * button inside that notice instead.
+ */
+function focusNoticeViewBasketButton() {
+  const notice = document.querySelector('.woocommerce-message[role="alert"]');
+  if (!(notice instanceof HTMLElement)) {
+    return false;
+  }
+
+  const viewBasket = notice.querySelector('a.wc-forward, a.button');
+  if (!(viewBasket instanceof HTMLElement)) {
+    return false;
+  }
+
+  notice.removeAttribute('tabindex');
+  viewBasket.focus();
+  return true;
+}
+
+function initNoticeViewBasketFocus() {
+  // WC's focus_populate_live_region() focuses the notice after 500ms.
+  window.setTimeout(() => {
+    focusNoticeViewBasketButton();
+  }, 600);
+
+  // If WC (or anything else) focuses the notice container, redirect to the button.
+  document.addEventListener(
+    'focusin',
+    (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) {
+        return;
+      }
+      if (!target.matches('.woocommerce-message[role="alert"]')) {
+        return;
+      }
+      focusNoticeViewBasketButton();
+    },
+    true
+  );
+}
+
 initAjaxAddToCartFocus();
+initNoticeViewBasketFocus();

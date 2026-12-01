@@ -35,12 +35,12 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 
 		<?php do_action( 'woocommerce_checkout_before_customer_details' ); ?>
 
-		<div class="grid grid-cols-12 gap-x-6 sm:gap-x-8" id="customer_details">
-			<div class="col-span-12 sm:col-span-6">
+		<div class="grid grid-cols-1 gap-y-10 md:grid-cols-2 md:gap-x-10 lg:gap-x-16" id="customer_details">
+			<div class="min-w-0">
 				<?php do_action( 'woocommerce_checkout_billing' ); ?>
 			</div>
 
-			<div class="col-span-12 sm:col-span-6">
+			<div class="min-w-0">
 				<?php do_action( 'woocommerce_checkout_shipping' ); ?>
 			</div>
 		</div>
