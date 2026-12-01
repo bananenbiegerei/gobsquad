@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<!--
+  Sample accessibility report for Gob Squad.
+  Regenerate the PDF with:
+  python3 -m weasyprint docs/a11y/gob-squad-home-sample-report.html docs/a11y/Gob-Squad-home-sample-report.pdf
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Gob Squad — A website more people can use. Sample report, home page, 1 December 2026</title>
+  <meta name="author" content="Bananenbiegerei">
+  <meta name="description" content="A sample accessibility report for the Gob Squad website. It explains how to read the report and records the home-page check of 1 December 2026.">
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+      @bottom-left {
+        content: element(footer);
+        vertical-align: top;
+      }
+      @bottom-right {
+        content: counter(page);
+        font-family: Inter, "Noto Sans", sans-serif;
+        font-size: 8.5pt;
+        color: #3d3d3d;
+        vertical-align: top;
+      }
+    }
+
+    @page:first {
+      margin: 0;
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+
+    body {
+      margin: 0;
+      color: #141414;
+      background: white;
+      font-family: "Noto Serif", "Noto Serif Display", serif;
+      hyphens: none;
+    }
+
+    p, li { orphans: 3; widows: 3; }
+
+    h1, h2, h3, h4 {
+      font-weight: 500;
+      line-height: 1.15;
+      hyphens: none;
+      page-break-after: avoid;
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 22pt;
+      letter-spacing: -0.02em;
+      margin-bottom: 4mm;
+      bookmark-level: 1;
+    }
+
+    h3 {
+      font-family: Inter, "Noto Sans", sans-serif;
+      font-size: 9.5pt;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 5mm 0 1.6mm;
+      bookmark-level: 2;
+    }
+
+    p { margin: 0 0 3.2mm; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .running {
+      position: running(footer);
+      font-family: Inter, "Noto Sans", sans-serif;
+      font-size: 8.5pt;
+      color: #3d3d3d;
+    }
+
+    .cover {
+      height: 297mm;
+      padding: 22mm 18mm 20mm 24mm;
+      position: relative;
+      background: #f3f0e8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      break-after: page;
+    }
+
+    .spine {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 8mm;
+      background: #005cff;
+    }
+
+    .cover-kicker {
+      font-family: Inter, "Noto Sans", sans-serif;
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .cover h1 {
+      margin-top: 22mm;
+      font-size: 40pt;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      max-width: 150mm;
+      font-weight: 500;
+      bookmark-level: 1;
+    }
+
+    .cover-deck {
+      margin: 0 0 10mm;
+      max-width: 128mm;
+      font-size: 13pt;
+      line-height: 1.35;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8mm;
+      font-family: Inter, "Noto Sans", sans-serif;
+      font-size: 9pt;
+      line-height: 1.45;
+    }
+
+    .cover-meta strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 1mm;
+    }
+
+    .cover-meta span { display: block; color: #3d3d3d; }
+
+    .rule {
+      width: 18mm;
+      height: 0.6mm;
+      background: #141414;
+      margin: 0 0 6mm;
+      border: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 38mm 1fr;
+      column-gap: 6mm;
+    }
+
+    .rail {
+      font-family: Inter, "Noto Sans", sans-serif;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #3d3d3d;
+      padding-top: 2mm;
+      hyphens: none;
+    }
+
+    .lede {
+      font-size: 13pt;
+      line-height: 1.35;
+    }
+
+    ol.steps {
+      margin: 2mm 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    ol.steps li {
+      display: grid;
+      grid-template-columns: 8mm 1fr;
+      gap: 2mm;
+      margin: 0 0 2.4mm;
+    }
+
+    ol.steps .n {
+      font-family: Inter, "Noto Sans", sans-serif;
+      font-size: 9pt;
+      font-weight: 600;
+    }
+
+    .walks {
+      margin: 2mm 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .walks li {
+      display: grid;
+      grid-template-columns: 32mm 1fr;
+      gap: 3mm;
+      padding: 1.6mm 0;
+      border-top: 0.2mm solid #d9d3c7;
+    }
+
+    .walks li:last-child { border-bottom: 0.2mm solid #d9d3c7; }
+
+    .walks strong {
+      font-family: Inter, "Noto Sans", sans-serif;
+      font-size: 9.5pt;
+      font-weight: 600;
+    }
+
+    .weights {
+      margin: 2mm 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .weights li {
+      display: grid;
+      grid-template-columns: 42mm 1fr;
+      gap: 3mm;
+      padding: 1.8mm 0;
+      border-top: 0.2mm solid #d9d3c7;
+    }
+
+    .weights li:last-child { border-bottom: 0.2mm solid #d9d3c7; }
+
+    .weights strong { font-weight: 600; }
+
+    .specimen {
+      margin-top: 5mm;
+      padding: 5mm 6mm 5mm;
+      background: #f3f0e8;
+      break-inside: avoid;
+    }
+
+    .specimen-label {
+      font-family: Inter, "Noto Sans", sans-serif;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 3mm;
+    }
+
+    .specimen-title {
+      font-family: "Noto Serif", serif;
+      font-size: 14pt;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin: 0 0 3mm;
+      line-height: 1.25;
+    }
+
+    .note-line {
+      margin: 0 0 2.2mm;
+    }
+
+    .note-line em {
+      font-style: normal;
+      font-family: Inter, "Noto Sans", sans-serif;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.4mm;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      margin: 1mm 0 2mm;
+    }
+
+    .fact {
+      padding-top: 2mm;
+      border-top: 0.4mm solid #141414;
+    }
+
+    .fact strong {
+      display: block;
+      font-size: 12pt;
+      font-weight: 600;
+      margin-bottom: 1mm;
+    }
+
+    .fact span {
+      display: block;
+      font-family: Inter, "Noto Sans", sans-serif;
+      font-size: 8.5pt;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #3d3d3d;
+      margin-bottom: 1.5mm;
+    }
+
+    .open {
+      margin: 1mm 0 4mm;
+      padding: 0;
+      list-style: none;
+    }
+
+    .open li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4mm;
+      padding: 1.15mm 0;
+      border-top: 0.2mm solid #d9d3c7;
+      font-family: Inter, "Noto Sans", sans-serif;
+      font-size: 10pt;
+    }
+
+    .open li:last-child { border-bottom: 0.2mm solid #d9d3c7; }
+
+    .open i {
+      font-style: normal;
+      color: #3d3d3d;
+      font-size: 9pt;
+    }
+
+    .chapters { margin: 0; padding: 0; list-style: none; }
+
+    .chapters li {
+      padding: 1.05mm 0;
+      border-top: 0.2mm solid #d9d3c7;
+    }
+
+    .chapters li:last-child { border-bottom: 0.2mm solid #d9d3c7; }
+
+    .here {
+      font-family: Inter, "Noto Sans", sans-serif;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .fine {
+      margin-top: 4mm;
+      font-family: Inter, "Noto Sans", sans-serif;
+      font-size: 8.5pt;
+      line-height: 1.4;
+      color: #3d3d3d;
+      break-before: avoid;
+    }
+
+    .keep { break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <div class="running">Gob Squad · Sample report · 1 December 2026</div>
+
+  <header class="cover">
+    <div class="spine"></div>
+    <div>
+      <p class="cover-kicker">Gob Squad · Chapter 01</p>
+      <h1>A website more people can use</h1>
+    </div>
+    <div>
+      <hr class="rule">
+      <p class="cover-deck">A sample of the accessibility report. This chapter is the home page, checked on 1 December 2026.</p>
+    <div class="cover-meta">
+      <p>
+        <strong>Prepared by Bananenbiegerei</strong>
+        <span>For the people who care for the site.</span>
+        <span>Written in plain words, from the axe DevTools check.</span>
+      </p>
+      <p>
+        <strong>What was checked</strong>
+        <span>Studio preview, gob.local</span>
+        <span>WCAG 2.1, level AA</span>
+        <span>12:29–12:55, Berlin time</span>
+      </p>
+    </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <p class="rail">How to read this</p>
+      <div>
+        <h2>The report, and the way it speaks</h2>
+        <p class="lede">Each chapter is one screen a visitor can open. We say what we looked at, what is already working, and what we would still like to walk through.</p>
+        <p>This sample uses the real check of the home page. The note further on is a specimen of the writing, so the shape is clear before a real note appears. It describes no page on this site.</p>
+        <p>The main text has no codes and no names of buttons in the code. A short line at the end of a chapter is there for the person who will make a change, so the note can be matched back to the check.</p>
+
+        <h3>Access, in one breath</h3>
+        <p>The page should make sense if you see it, if you listen to it, if you move with a keyboard, and if you need larger type or stronger colour. The report is where that is already true, and where a change would help someone.</p>
+
+        <h3>Read a chapter in this order</h3>
+        <ol class="steps">
+          <li><span class="n">1</span><span>The sentence at the top. That is the outcome.</span></li>
+          <li><span class="n">2</span><span>What already works. This is the part worth keeping.</span></li>
+          <li><span class="n">3</span><span>The notes, when a change would help. Four lines each.</span></li>
+          <li><span class="n">4</span><span>The walks still open. A chapter is finished when those are done, or when the page has nothing of that kind to walk.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="grid" style="break-before: page;">
+      <p class="rail">How we look</p>
+      <div>
+        <h2>Two kinds of looking</h2>
+        <p class="lede">One look is automatic. The other is a walk we take with the tool, one subject at a time.</p>
+
+        <h3>The automatic look</h3>
+        <p>The tool reads the page as it stands. It is quick, and it reports what it can be sure of. A button with no name. Text too faint to read. A field with nothing to say what it is for. It does not click, it does not type, and it does not judge whether a sentence is the right sentence.</p>
+
+        <h3>The guided walk</h3>
+        <p>A person then walks the page and answers plain questions. Each walk has one subject. This is where meaning shows up, and where behaviour shows up: what happens when someone actually uses the page.</p>
+        <ul class="walks">
+          <li><strong>Keyboard</strong><span>Can you reach everything, and can you see where you are?</span></li>
+          <li><strong>Pictures</strong><span>Does the description match the picture, or is the picture decoration?</span></li>
+          <li><strong>Forms</strong><span>Does each field keep its label, and do errors explain what to do?</span></li>
+          <li><strong>Structure</strong><span>Do the headings, the language, and the page title tell the truth?</span></li>
+          <li><strong>Dialogs</strong><span>When a panel opens, can you stay inside it, and leave it cleanly?</span></li>
+          <li><strong>Tables</strong><span>If a table holds data, do the headers stay with the cells?</span></li>
+          <li><strong>Controls</strong><span>Do buttons and links say what they do?</span></li>
+        </ul>
+
+        <h3>A second look</h3>
+        <p>Sometimes the tool is unsure, and it asks a person to look again. Text sitting on a photograph is a common case: the tool can read the words, and it cannot always see the colour behind them. We will call that a second look. It is a maybe, held open until someone decides.</p>
+        <p>This series follows WCAG 2.1 at level AA, the guideline we agreed to check. Suggestions beyond that guideline were left switched off, so the report stays with that agreement.</p>
+      </div>
+    </section>
+
+    <section class="grid" style="break-before: page;">
+      <p class="rail">A note</p>
+      <div>
+        <h2>Four lines, and a weight</h2>
+        <p class="lede">When a change would help, the note is short enough to read aloud.</p>
+        <p>What is going on, in one sentence a visitor would recognise. Who it helps. What we would do. How much it matters.</p>
+
+        <h3>The four weights</h3>
+        <ul class="weights">
+          <li><strong>Stops someone</strong><span>They cannot do the thing at all.</span></li>
+          <li><strong>Makes it hard</strong><span>They can, if they guess.</span></li>
+          <li><strong>Gets in the way</strong><span>They can, with extra effort.</span></li>
+          <li><strong>A small rough edge</strong><span>Worth smoothing. Nobody is shut out.</span></li>
+        </ul>
+        <p class="fine">The tool has its own words for these four: critical, serious, moderate, minor. A real note will keep the tool’s word in a small line, so the change can be found again in the check.</p>
+
+        <div class="specimen">
+          <p class="specimen-label">Specimen · not from this site</p>
+          <p class="specimen-title">The heading says “Welcome”. The words beneath it are about ticket prices.</p>
+          <p class="note-line"><em>Who it helps</em> Someone moving by headings, or listening to the outline of the page, never hears that these words are about tickets.</p>
+          <p class="note-line"><em>What we would do</em> Name the heading for the tickets.</p>
+          <p class="note-line"><em>How much it matters</em> It gets in the way. The rest of the page still works.</p>
+          <p class="fine" style="margin-top: 3mm;">Tool word, for the person making the change: moderate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" style="break-before: page;">
+      <p class="rail">Chapter 01 · Home</p>
+      <div>
+        <h2>The home page is clear in the two looks we finished.</h2>
+        <p>Clear means the look finished with nothing a person has to fight. On 1 December 2026, between 12:29 and 12:55 Berlin time, that was true of the home page on the studio preview at gob.local. The automatic look found nothing to change. The keyboard walk found nothing to change.</p>
+
+        <div class="facts">
+          <div class="fact">
+            <span>Automatic look</span>
+            <strong>Clear</strong>
+            <p>Nothing that stops a person. Nothing that makes the page hard. Nothing left as a second look. The things a machine can be sure about held: names, labels, contrast it can measure, the bones of the page.</p>
+          </div>
+          <div class="fact">
+            <span>Keyboard walk</span>
+            <strong>Clear</strong>
+            <p>We moved through the home page with the keyboard for just over two minutes. The path stayed open. Nothing trapped the person there, and the place they were on the page stayed visible.</p>
+          </div>
+        </div>
+
+        <h3>What is already true</h3>
+        <p>The home page can be checked from top to bottom without a barrier the tool can prove. A keyboard can move through it. The check is of the page a visitor gets, on the studio preview, on this date. The home page is a sound place to start the rest of the report.</p>
+
+        <h3>Walks still ahead on this page</h3>
+        <p>These walks ask about meaning, which the automatic look leaves to a person. Until they are done, this chapter is the automatic look and the keyboard.</p>
+        <ul class="open">
+          <li>Pictures <i>Still to walk</i></li>
+          <li>Forms <i>Still to walk</i></li>
+          <li>Structure <i>Started, not finished</i></li>
+          <li>Dialogs <i>Still to walk</i></li>
+          <li>Tables <i>Still to walk</i></li>
+          <li>Controls <i>Still to walk</i></li>
+        </ul>
+        <p>If a walk finds nothing of its kind on the page, the finished chapter will say so. An empty dialog walk is a finished walk. A walk we have not taken yet stays open.</p>
+
+        <p class="fine">For the person making a change. Test name “Gob Squad – Home – Final Report”. axe DevTools 4.141, axe-core 4.13. Standard WCAG 2.1 AA. Best-practice suggestions were off. No issues recorded. Keyboard guided test recorded, with no issues. Address checked: gob.local.</p>
+      </div>
+    </section>
+
+    <section class="grid" style="break-before: page;">
+      <p class="rail">The series</p>
+      <div>
+        <h2>The same chapter, for every screen</h2>
+        <p class="lede">Each screen a visitor can open gets this shape. One check, then one chapter. The home sections — the featured project, the introduction, the quote, the dates, the projects, the questions — are already inside this chapter.</p>
+
+        <h3>The visit</h3>
+        <ul class="chapters">
+          <li>Home <span class="here">· This chapter</span></li>
+          <li>Each ordinary page</li>
+          <li>Questions and answers</li>
+          <li>News</li>
+          <li>The newsletter</li>
+          <li>Current projects</li>
+        </ul>
+
+        <h3>Projects, press, questions</h3>
+        <ul class="chapters">
+          <li>The list of projects, and every project</li>
+          <li>The press list, and every press piece</li>
+          <li>Each group of questions, and each question that has its own address</li>
+        </ul>
+
+        <h3>The shop</h3>
+        <ul class="chapters">
+          <li>The shop</li>
+          <li>One product for each kind the shop actually sells</li>
+          <li>The basket, with something in it</li>
+          <li>Checkout, with something in it</li>
+        </ul>
+
+        <h3>The edges</h3>
+        <ul class="chapters">
+          <li>Search, with results</li>
+          <li>A page that is not there</li>
+        </ul>
+
+        <p>Pieces of a screen, such as a product card or a quantity field, are included when that screen is checked. They do not need a chapter of their own.</p>
+        <p>The next chapters follow as each screen is checked. This sample is the voice they will use: say what already works, say what would help, and say it so anyone who cares for the site can read it.</p>
+
+        <p class="fine">Bananenbiegerei · hallo@bananenbiegerei.de · Gob Squad · 1 December 2026. The numbers in the home chapter come from the saved axe DevTools test exported that day. The public site will have its own check, in the same voice, when that pass is made.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
